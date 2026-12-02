@@ -1,0 +1,75 @@
+{
+  "name": "nx-route",
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@11.25.0",
+  "description": "A local Switch proxy for download acceleration and Nintendo service filtering.",
+  "author": "jinghaihan",
+  "license": "MIT",
+  "homepage": "https://github.com/jinghaihan/nx-route#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jinghaihan/nx-route.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jinghaihan/nx-route/issues"
+  },
+  "keywords": [
+    "nintendo-switch",
+    "nintendo-switch-2",
+    "http-proxy"
+  ],
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./cli": "./dist/cli.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "bin": {
+    "nx-route": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "scripts": {
+    "start": "tsx ./src/cli.ts",
+    "build": "tsdown",
+    "deps": "taze major -I",
+    "skills": "npx skills update",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "release": "bumpp",
+    "bootstrap": "pnpm install",
+    "prepare": "simple-git-hooks",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@clack/prompts": "catalog:prod",
+    "ansis": "catalog:prod",
+    "cac": "catalog:prod",
+    "pathe": "catalog:prod",
+    "unconfig": "catalog:prod"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:build",
+    "bumpp": "catalog:dev",
+    "pncat": "catalog:dev",
+    "simple-git-hooks": "catalog:dev",
+    "taze": "catalog:dev",
+    "tsx": "catalog:dev",
+    "typescript": "catalog:dev",
+    "@octohash/eslint-config": "catalog:lint",
+    "eslint": "catalog:lint",
+    "lint-staged": "catalog:lint",
+    "vitest": "catalog:test",
+    "@types/node": "catalog:types"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*": "eslint --fix"
+  }
+}
