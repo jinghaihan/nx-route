@@ -10,10 +10,10 @@
 
 ## Usage
 
-Run `nx-route` in your terminal:
+Run it directly with npx.
 
 ```sh
-nx-route
+npx nx-route
 ```
 
 Select a mode, then enter the displayed server address and port in your Switch's Wi-Fi proxy settings.
