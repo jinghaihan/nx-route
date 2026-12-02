@@ -1,3 +1,4 @@
+import type { Buffer } from 'node:buffer'
 import type { LocalNetwork } from './network'
 import type { Mode, ProxyOptions } from './types'
 import process from 'node:process'
@@ -70,16 +71,31 @@ async function run(): Promise<void> {
 
   p.log.success('Proxy ready · Ctrl+C to stop')
 
-  await new Promise<void>((resolve) => {
-    const stop = () => {
-      process.off('SIGINT', stop)
-      process.off('SIGTERM', stop)
-      resolve()
-    }
-    process.once('SIGINT', stop)
-    process.once('SIGTERM', stop)
-  })
-  await proxy.close()
+  const input = process.stdin
+  const wasRaw = input.isRaw
+  let stop: () => void = () => {}
+  const onInput = (chunk: Buffer) => {
+    if (chunk.includes(3))
+      stop()
+  }
+  try {
+    await new Promise<void>((resolve) => {
+      stop = resolve
+      process.once('SIGINT', stop)
+      process.once('SIGTERM', stop)
+      input.on('data', onInput)
+      input.setRawMode(true)
+      input.resume()
+    })
+  }
+  finally {
+    process.off('SIGINT', stop)
+    process.off('SIGTERM', stop)
+    input.off('data', onInput)
+    input.setRawMode(wasRaw)
+    input.pause()
+    await proxy.close()
+  }
   const { allowed, blocked, errors } = proxy.stats
   p.outro(`Proxy stopped · Allowed ${allowed} · Blocked ${blocked} · Errors ${errors}`)
 }
