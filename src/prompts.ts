@@ -15,8 +15,8 @@ function answer<T>(value: T | symbol): T {
 
 export async function selectMode(previous?: Mode): Promise<Mode> {
   return answer(await p.select({
-    message: 'Mode',
-    initialValue: previous ?? 'updates',
+    message: 'What would you like to do?',
+    initialValue: previous ?? 'download',
     options: [
       { value: 'download' as const, label: 'Download acceleration', hint: 'Forward through your local Clash proxy' },
       { value: 'nintendo' as const, label: 'Block Nintendo services', hint: 'Keep connection tests available' },

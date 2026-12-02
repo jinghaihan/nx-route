@@ -20,6 +20,14 @@ vi.mock('../src/network', async (original) => {
 beforeEach(() => vi.resetAllMocks())
 
 describe('mode prompts', () => {
+  it('defaults to download acceleration on the first run', async () => {
+    vi.mocked(p.select).mockResolvedValue('download')
+    expect(await selectMode()).toBe('download')
+    const prompt = vi.mocked(p.select).mock.calls[0][0]
+    expect(prompt.initialValue).toBe('download')
+    expect(prompt.message).toBe('What would you like to do?')
+  })
+
   it('always asks the user to select one of the three modes', async () => {
     vi.mocked(p.select).mockResolvedValue('updates')
     expect(await selectMode('download')).toBe('updates')
