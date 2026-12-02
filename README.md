@@ -4,9 +4,9 @@
 
 [![License][license-src]][license-href]
 
-- <samp><b>🚀 Download acceleration</b></samp> - Forward downloads through your local Clash proxy.
-- <samp><b>🛡️ Block Nintendo services</b></samp> - Filter known Nintendo services while preserving connection tests.
-- <samp><b>🚫 Block system updates</b></samp> - Filter known system-update services while keeping other services available.
+- **Download acceleration** — Forward downloads through your local Clash proxy.
+- **Block Nintendo services** — Filter known Nintendo services while preserving connection tests.
+- **Block system updates** — Filter known system-update services while keeping other services available.
 
 ## Usage
 
@@ -21,10 +21,10 @@ Select a mode, then enter the displayed server address and port in your Switch's
 ```text
 ┌  nx-route
 │
-◆  Mode
-│  ○ Download acceleration
+◆  What would you like to do?
+│  ● Download acceleration
 │  ○ Block Nintendo services
-│  ● Block known system updates
+│  ○ Block known system updates
 ```
 
 Your computer and Switch need to be on the same local network. When several networks are available, select the one shared with your Switch. Your last selection is remembered.
