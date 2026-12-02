@@ -1,7 +1,7 @@
 import type { ConfigOptions } from './types'
 
-export * from './types'
+export type * from './types'
 
-export function defineConfig(config: Partial<ConfigOptions>) {
+export function defineConfig(config: ConfigOptions): ConfigOptions {
   return config
 }
